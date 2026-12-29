@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact TATVA | Start a Project</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-form {
+  max-width:650px;
+  margin:auto;
+  background:#111;
+  padding:35px;
+  border:1px solid rgba(214,173,96,.22);
+}
+
+.contact-form label {
+  display:block;
+  margin:18px 0 7px;
+  color:#d6ad60;
+  font-size:13px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width:100%;
+  padding:13px;
+  background:#080808;
+  border:1px solid #333;
+  color:white;
+  font:inherit;
+  outline:none;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color:#d6ad60;
+}
+
+.contact-form textarea {
+  min-height:120px;
+  resize:vertical;
+}
+
+.contact-form button {
+  margin-top:25px;
+  width:100%;
+  background:transparent;
+  cursor:pointer;
+  font:inherit;
+}
+
+.contact-note {
+  color:#999;
+  font-size:12px;
+  margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+<div class="container nav-inner">
+<a href="index.html" class="brand">TATVA.</a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="site.html">Site</a>
+<a href="slides.html">Slides</a>
+<a href="study.html">Study</a>
+<a href="contact.html" class="active">Contact</a>
+</div>
+</div>
+</nav>
+
+<header class="page-hero">
+<div class="container">
+<div class="eyebrow">LET'S CONNECT</div>
+<h1>START A PROJECT.</h1>
+<p>Every great creation begins with a conversation. Tell us what you have in mind.</p>
+</div>
+</header>
+
+<section class="section">
+<div class="container">
+
+<h2 class="section-title">Project Enquiry</h2>
+<p class="section-subtitle">Share your requirements with TATVA.</p>
+
+<form class="contact-form" id="enquiryForm">
+
+<label for="name">Your Name</label>
+<input id="name" type="text" placeholder="Enter your name" required>
+
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+
+<label for="service">Select a Division</label>
+<select id="service" required>
+<option value="">Choose a service</option>
+<option>TATVA Site</option>
+<option>TATVA Slides</option>
+<option>TATVA Study</option>
+</select>
+
+<label for="message">Project Requirements</label>
+<textarea id="message" placeholder="Tell us about your idea..." required></textarea>
+
+<button class="btn" type="submit">SEND ENQUIRY</button>
+
+<p class="contact-note">
+Your email application will open with your enquiry.
+Please review it before sending.
+</p>
+
+</form>
+</div>
+</section>
+
+<footer>
+<div class="container">
+© 2026 <span>TATVA</span>. Ideas Into Reality.
+</div>
+</footer>
+
+<script>
+document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  const subject = encodeURIComponent("TATVA Project Enquiry - " + service);
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\nService: " + service +
+    "\nRequirements: " + message
+  );
+
+  window.location.href =
+    "mailto:YOUR-EMAIL@example.com?subject=" + subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
