@@ -5,154 +5,175 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TATVA | Ideas Into Reality</title>
-<meta name="description" content="TATVA — Creative websites, presentations and study materials.">
-
-<link rel="stylesheet" href="./style.css">
+<title>Contact TATVA | Start a Project</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
 :root {
-  --gold: #d6ad60;
-  --black: #080808;
-  --card: #111;
-  --muted: #999;
+  --gold: #d4af68;
+  --black: #090909;
+  --card: #141414;
+  --muted: #aaa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   background: var(--black);
   color: white;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
 }
 
-a {
+nav {
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292929;
+  background: #090909;
+}
+
+.logo {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  letter-spacing: 5px;
+}
+
+nav a {
+  color: #ddd;
   text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
 }
 
 .hero {
-  padding: 110px 0;
   text-align: center;
+  padding: 75px 20px 35px;
+}
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
 }
 
 .hero h1 {
-  font-size: clamp(42px, 8vw, 85px);
-  letter-spacing: 4px;
-  margin: 20px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 8vw, 65px);
+  color: var(--gold);
+  margin: 15px 0;
 }
 
 .hero p {
   color: var(--muted);
-  max-width: 650px;
-  margin: 0 auto 30px;
-  line-height: 1.8;
-}
-
-.gold {
-  color: var(--gold);
-}
-
-.section {
-  padding: 75px 0;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-.section-subtitle {
-  text-align: center;
-  color: var(--muted);
-  margin-bottom: 40px;
-}
-
-.division-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.division-card {
-  background: var(--card);
-  border: 1px solid rgba(214,173,96,.2);
-  padding: 30px;
-  transition: .3s;
-}
-
-.division-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-5px);
-}
-
-.division-card h3 {
-  color: var(--gold);
-}
-
-.division-card p {
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.division-card a,
-.gold-link {
-  color: var(--gold);
-}
-
-.work-card {
-  max-width: 750px;
+  max-width: 550px;
   margin: auto;
-  padding: 35px;
+}
+
+.form-container {
+  max-width: 650px;
+  margin: 25px auto 80px;
+  padding: 40px;
   background: var(--card);
-  border: 1px solid rgba(214,173,96,.2);
-  text-align: center;
+  border: 1px solid rgba(212,175,104,.3);
 }
 
-.work-card p {
+.form-container h2 {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 8px;
+}
+
+.form-container > p {
   color: var(--muted);
-  line-height: 1.7;
+  margin-bottom: 28px;
+  font-size: 14px;
 }
 
-.cta {
-  text-align: center;
-  padding: 80px 20px;
-  background: #101010;
+label {
+  display: block;
+  margin: 18px 0 7px;
+  font-size: 14px;
+  color: #ddd;
 }
 
-.cta p {
-  color: var(--muted);
-  margin-bottom: 25px;
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  background: #090909;
+  border: 1px solid #393939;
+  color: white;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  border-radius: 3px;
 }
 
-.btn {
-  display: inline-block;
-  padding: 14px 28px;
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: transparent;
   border: 1px solid var(--gold);
   color: var(--gold);
-  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
   transition: .3s;
 }
 
-.btn:hover {
+button:hover {
   background: var(--gold);
-  color: #080808;
+  color: #000;
+}
+
+#status {
+  margin-top: 18px;
+  color: var(--gold);
+  font-size: 14px;
+  text-align: center;
 }
 
 footer {
-  padding: 25px 0;
   text-align: center;
+  padding: 25px;
+  border-top: 1px solid #292929;
   color: #888;
-  border-top: 1px solid #222;
+  font-size: 13px;
 }
 
 footer span {
   color: var(--gold);
 }
 
-@media(max-width: 750px) {
-  .division-grid {
-    grid-template-columns: 1fr;
+@media(max-width:600px) {
+  nav {
+    padding: 18px 5%;
   }
 
-  .hero {
-    padding: 75px 15px;
+  .form-container {
+    margin: 20px 15px 60px;
+    padding: 25px 20px;
   }
 }
 </style>
@@ -160,179 +181,128 @@ footer span {
 
 <body>
 
-<!-- NAVIGATION -->
-<nav class="navbar">
-  <div class="container nav-inner">
-
-    <a href="./index.html" class="brand">TATVA.</a>
-
-    <div class="nav-links">
-      <a href="./index.html">Home</a>
-      <a href="./site.html">Site</a>
-      <a href="./slides.html">Slides</a>
-      <a href="./study.html">Study</a>
-      <a href="./contact.html">Contact</a>
-    </div>
-
-  </div>
+<nav>
+  <div class="logo">TATVA.</div>
+  <a href="./index.html">← Back to Home</a>
 </nav>
 
-<!-- HERO -->
 <header class="hero">
-  <div class="container">
+  <div class="tag">LET'S BUILD SOMETHING GREAT</div>
 
-    <div class="eyebrow gold">IDEAS INTO REALITY</div>
+  <h1>Start a Project.</h1>
 
-    <h1>TATVA<span class="gold">.</span></h1>
-
-    <p>
-      We transform creative ideas into meaningful digital experiences.
-      From websites and presentations to innovative study materials,
-      TATVA brings imagination to life.
-    </p>
-
-    <a href="./contact.html" class="btn">
-      START A PROJECT
-    </a>
-
-  </div>
+  <p>
+    Have an idea? Tell us about it.
+    Let's transform your vision into reality.
+  </p>
 </header>
 
-<!-- ABOUT -->
-<section class="section">
-  <div class="container">
+<main class="form-container">
 
-    <h2 class="section-title">BEYOND IMAGINATION.</h2>
+  <h2>Project Enquiry</h2>
 
-    <p class="section-subtitle">
-      Creativity. Innovation. Execution.
-    </p>
+  <p>
+    Fill in the details below and send your enquiry to TATVA.
+  </p>
 
-    <div class="work-card">
-      <h3 class="gold">What is TATVA?</h3>
+  <form id="enquiryForm">
 
-      <p>
-        TATVA is a creative initiative focused on turning ideas
-        into reality through website development, presentation
-        design and digital educational resources.
-      </p>
+    <label for="name">Your Name *</label>
+    <input
+      type="text"
+      id="name"
+      placeholder="Enter your name"
+      required
+    >
 
-      <p>
-        Every project begins with an idea.
-        We help give that idea a form.
-      </p>
-    </div>
+    <label for="email">Your Email *</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter your email address"
+      required
+    >
 
-  </div>
-</section>
+    <label for="service">What do you need? *</label>
 
-<!-- DIVISIONS -->
-<section class="section">
-  <div class="container">
+    <select id="service" required>
+      <option value="">Select a service</option>
+      <option value="Website Development">TATVA Site - Website</option>
+      <option value="Presentation Design">TATVA Slides - Presentation</option>
+      <option value="Study Materials">TATVA Study - Study Materials</option>
+      <option value="Custom Project">Custom Project</option>
+      <option value="Other">Other</option>
+    </select>
 
-    <h2 class="section-title">OUR DIVISIONS.</h2>
+    <label for="message">Tell us about your idea *</label>
 
-    <p class="section-subtitle">
-      Three divisions. One vision.
-    </p>
+    <textarea
+      id="message"
+      placeholder="Describe your project or requirements..."
+      required
+    ></textarea>
 
-    <div class="division-grid">
+    <button type="submit">
+      SEND ENQUIRY →
+    </button>
 
-      <div class="division-card">
-        <h3>TATVA SITE</h3>
+    <div id="status" role="status" aria-live="polite"></div>
 
-        <p>
-          Modern, creative and responsive websites
-          designed to give ideas and businesses
-          a professional digital presence.
-        </p>
+  </form>
 
-        <a href="./site.html">Explore Site →</a>
-      </div>
+</main>
 
-      <div class="division-card">
-        <h3>TATVA SLIDES</h3>
-
-        <p>
-          Professional and visually engaging
-          presentations for education, creativity
-          and business.
-        </p>
-
-        <a href="./slides.html">Explore Slides →</a>
-      </div>
-
-      <div class="division-card">
-        <h3>TATVA STUDY</h3>
-
-        <p>
-          A digital learning library featuring
-          notes, worksheets and question papers
-          for students.
-        </p>
-
-        <a href="./study.html">Explore Study →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- FEATURED WORK -->
-<section class="section">
-  <div class="container">
-
-    <h2 class="section-title">OUR WORK.</h2>
-
-    <p class="section-subtitle">
-      A glimpse into our creative journey.
-    </p>
-
-    <div class="work-card">
-
-      <h3 class="gold">PUNYA PORTFOLIO</h3>
-
-      <p>
-        A personal portfolio website showcasing
-        creativity, projects and digital work.
-      </p>
-
-      <a
-        href="https://punyaverse.github.io/punya-portfolio/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn"
-      >
-        VIEW PROJECT
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT CTA -->
-<section class="cta">
-  <div class="container">
-
-    <h2>HAVE AN IDEA?</h2>
-
-    <p>
-      Let's turn your vision into something real.
-    </p>
-
-    <a href="./contact.html" class="btn">
-      CONTACT TATVA
-    </a>
-
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <div class="container">
-    © 2026 <span>TATVA</span>. Ideas Into Reality.
-  </div>
+  © 2026 <span>TATVA</span>. Ideas Into Reality.
 </footer>
+
+<script>
+document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !service || !message) {
+    document.getElementById("status").textContent =
+      "Please complete all required fields.";
+    return;
+  }
+
+  const recipient = "tatva.2942@gmail.com";
+
+  const subject = "New TATVA Project Enquiry - " + service;
+
+  const body =
+    "NEW PROJECT ENQUIRY - TATVA\n\n" +
+    "Name: " + name + "\n" +
+    "Email: " + email + "\n" +
+    "Service: " + service + "\n\n" +
+    "Project Details:\n" + message;
+
+  const gmailURL =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=" + encodeURIComponent(recipient) +
+    "&su=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  document.getElementById("status").textContent =
+    "Opening Gmail...";
+
+  const newWindow = window.open(gmailURL, "_blank");
+
+  if (!newWindow) {
+    document.getElementById("status").innerHTML =
+      'Gmail could not open automatically. ' +
+      '<a href="' + gmailURL + '" target="_blank" ' +
+      'rel="noopener noreferrer" style="color:#d4af68;">' +
+      'Click here to open your enquiry.</a>';
+  }
+});
+</script>
 
 </body>
 </html>
