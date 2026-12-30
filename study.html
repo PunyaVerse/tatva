@@ -4,14 +4,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TATVA Study | Learning Resources</title>
+<title>TATVA Study | Learning Library</title>
 <link rel="stylesheet" href="style.css">
+
+<style>
+.study-intro {
+    text-align: center;
+    max-width: 750px;
+    margin: auto;
+}
+
+.study-intro p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.study-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.study-controls input,
+.study-controls select {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px;
+    background: #111;
+    color: white;
+    border: 1px solid #b89548;
+    border-radius: 6px;
+}
+
+.material-card {
+    border: 1px solid rgba(212,175,55,.3);
+    padding: 25px;
+    border-radius: 10px;
+    background: #111;
+    transition: .3s;
+}
+
+.material-card:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+}
+
+.material-tag {
+    display: inline-block;
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.material-card h3 {
+    margin-bottom: 10px;
+}
+
+.material-card p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.material-info {
+    color: #d4af37;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.material-button {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.material-button:hover {
+    background: #d4af37;
+    color: #000;
+}
+
+.study-login {
+    text-align: center;
+    padding: 45px 20px;
+    border: 1px solid rgba(212,175,55,.3);
+    border-radius: 10px;
+    margin-top: 50px;
+}
+
+.empty-message {
+    display: none;
+    color: #aaa;
+    text-align: center;
+    padding: 30px;
+}
+</style>
 </head>
+
 <body>
 
 <nav class="navbar">
 <div class="container nav-inner">
 <a href="index.html" class="brand">TATVA.</a>
+
 <div class="nav-links">
 <a href="index.html">Home</a>
 <a href="site.html">Site</a>
@@ -26,51 +126,102 @@
 <div class="container">
 <div class="eyebrow">03 / EDUCATION & LEARNING</div>
 <h1>TATVA STUDY</h1>
-<p>Making learning more organised, accessible and engaging through thoughtfully designed educational resources.</p>
+<p>
+A thoughtfully organised digital library of notes,
+worksheets and question papers to support better learning.
+</p>
 <br>
-<a href="contact.html" class="btn">EXPLORE RESOURCES</a>
+<a href="#library" class="btn">EXPLORE LIBRARY</a>
 </div>
 </header>
 
-<section class="section">
+<section class="section" id="library">
 <div class="container">
-<h2 class="section-title">Our Resources</h2>
-<p class="section-subtitle">Learning resources designed with clarity.</p>
 
-<div class="grid">
-
-<div class="card">
-<div class="card-number">01</div>
-<h3>Study Notes</h3>
-<p>Structured and organised notes to support learning and revision.</p>
+<div class="study-intro">
+<h2 class="section-title">The Learning Library</h2>
+<p>
+Explore academic resources organised by class,
+subject and material type.
+</p>
 </div>
 
-<div class="card">
-<div class="card-number">02</div>
-<h3>Worksheets</h3>
-<p>Subject-based practice worksheets and question sets for learners.</p>
+<div class="study-controls">
+
+<input
+type="search"
+id="searchInput"
+placeholder="Search study materials..."
+>
+
+<select id="classFilter">
+<option value="">All Classes</option>
+<option value="8">Class 8</option>
+<option value="9">Class 9</option>
+<option value="10">Class 10</option>
+<option value="11">Class 11</option>
+<option value="12">Class 12</option>
+</select>
+
+<select id="subjectFilter">
+<option value="">All Subjects</option>
+<option value="Science">Science</option>
+<option value="Mathematics">Mathematics</option>
+<option value="English">English</option>
+<option value="Social Science">Social Science</option>
+<option value="Physics">Physics</option>
+<option value="Chemistry">Chemistry</option>
+<option value="Biology">Biology</option>
+</select>
+
+<select id="typeFilter">
+<option value="">All Materials</option>
+<option value="Notes">PDF Notes</option>
+<option value="Worksheet">Worksheets</option>
+<option value="Question Paper">Question Papers</option>
+</select>
+
 </div>
 
-<div class="card">
-<div class="card-number">03</div>
-<h3>Learning Materials</h3>
-<p>Educational resources designed to make complex topics easier to understand.</p>
-</div>
+<div class="grid" id="materialGrid">
+
+<!-- Materials will be added here after the backend is connected. -->
 
 </div>
+
+<div class="empty-message" id="emptyMessage">
+No materials are available yet. Please check again later.
+</div>
+
+<div class="study-login">
+<div class="eyebrow">STUDENT ACCESS</div>
+<h2>Access Your Learning Library</h2>
+<p>
+Student accounts and paid material access
+will be available after the secure library system is connected.
+</p>
+<a href="contact.html" class="material-button">
+ENQUIRE ABOUT TATVA STUDY
+</a>
+</div>
+
 </div>
 </section>
 
 <section class="contact-section">
 <div class="container">
 <h2 class="section-title">Learn. Understand. Grow.</h2>
-<p class="section-subtitle">Let's make learning more meaningful.</p>
+<p class="section-subtitle">
+Your learning journey deserves better resources.
+</p>
 <a href="contact.html" class="btn">CONTACT TATVA</a>
 </div>
 </section>
 
 <footer>
-<div class="container">© 2026 <span>TATVA</span>. Ideas Into Reality.</div>
+<div class="container">
+© 2026 <span>TATVA</span>. Ideas Into Reality.
+</div>
 </footer>
 
 </body>
