@@ -4,73 +4,417 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TATVA Slides | Presentation Design</title>
-<link rel="stylesheet" href="style.css">
+
+<title>TATVA Slides | Custom Presentation Design</title>
+
+<link rel="stylesheet" href="./style.css">
+
+<style>
+:root {
+  --gold: #d4af68;
+  --black: #090909;
+  --card: #141414;
+  --muted: #aaa;
+}
+
+body {
+  background: var(--black);
+  color: white;
+}
+
+.slides-hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: radial-gradient(ellipse at center, #292014, #090909 70%);
+}
+
+.slides-hero .eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.slides-hero h1 {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 8vw, 75px);
+  margin: 20px 0;
+}
+
+.slides-hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.slides-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 13px 28px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+  transition: .3s;
+}
+
+.slides-btn:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+.portfolio {
+  padding: 85px 0;
+}
+
+.portfolio-intro {
+  max-width: 650px;
+  text-align: center;
+  margin: 0 auto 45px;
+  color: var(--muted);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.portfolio-card {
+  background: var(--card);
+  border: 1px solid rgba(212,175,104,.25);
+  overflow: hidden;
+  transition: .3s;
+}
+
+.portfolio-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.preview {
+  height: 190px;
+  background: linear-gradient(135deg, #292014, #111, #242424);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.preview-content {
+  border: 1px solid rgba(212,175,104,.5);
+  padding: 25px;
+  width: 100%;
+}
+
+.preview-content span {
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.preview-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: white;
+}
+
+.portfolio-info {
+  padding: 24px;
+}
+
+.portfolio-info h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.portfolio-info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.sample-label {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid rgba(212,175,104,.4);
+  padding: 4px 9px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 15px;
+}
+
+.custom-section {
+  padding: 85px 20px;
+  text-align: center;
+  background: #101010;
+}
+
+.custom-section h2 {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.custom-section p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.contact-section {
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.contact-section h2 {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+}
+
+.contact-section p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+@media(max-width:600px) {
+  .slides-hero {
+    padding: 75px 18px;
+  }
+
+  .portfolio {
+    padding: 60px 0;
+  }
+
+  .custom-section h2,
+  .contact-section h2 {
+    font-size: 29px;
+  }
+}
+</style>
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
 <nav class="navbar">
-<div class="container nav-inner">
-<a href="index.html" class="brand">TATVA.</a>
-<div class="nav-links">
-<a href="index.html">Home</a>
-<a href="site.html">Site</a>
-<a href="slides.html" class="active">Slides</a>
-<a href="study.html">Study</a>
-<a href="contact.html">Contact</a>
-</div>
-</div>
+  <div class="container nav-inner">
+
+    <a href="./index.html" class="brand">TATVA.</a>
+
+    <div class="nav-links">
+      <a href="./index.html">Home</a>
+      <a href="./site.html">Site</a>
+      <a href="./slides.html" class="active">Slides</a>
+      <a href="./study.html">Study</a>
+      <a href="./contact.html">Contact</a>
+    </div>
+
+  </div>
 </nav>
 
-<header class="page-hero">
-<div class="container">
-<div class="eyebrow">02 / PRESENTATION DESIGN</div>
-<h1>TATVA SLIDES</h1>
-<p>We transform information and ideas into visually engaging presentations that communicate with clarity and creativity.</p>
-<br>
-<a href="contact.html" class="btn">ORDER A PRESENTATION</a>
-</div>
+<!-- HERO -->
+<header class="slides-hero">
+  <div class="container">
+
+    <div class="eyebrow">
+      02 / PRESENTATION DESIGN
+    </div>
+
+    <h1>TATVA SLIDES.</h1>
+
+    <p>
+      Your ideas deserve more than ordinary slides.
+      We transform your concepts into creative,
+      professional and visually engaging presentations.
+    </p>
+
+    <a href="./contact.html" class="slides-btn">
+      START A PRESENTATION PROJECT →
+    </a>
+
+  </div>
 </header>
 
+<!-- OUR APPROACH -->
 <section class="section">
-<div class="container">
-<h2 class="section-title">What We Design</h2>
-<p class="section-subtitle">Every presentation has a story. Let's tell yours.</p>
+  <div class="container">
 
-<div class="grid">
+    <h2 class="section-title">Your Vision. Our Design.</h2>
 
-<div class="card">
-<div class="card-number">01</div>
-<h3>Academic Presentations</h3>
-<p>Creative and informative presentations for students, teachers and educational purposes.</p>
-</div>
+    <p class="section-subtitle">
+      No fixed categories. No creative limitations.
+    </p>
 
-<div class="card">
-<div class="card-number">02</div>
-<h3>Business Presentations</h3>
-<p>Professional presentations for proposals, ideas, plans and business communication.</p>
-</div>
+    <div class="grid">
 
-<div class="card">
-<div class="card-number">03</div>
-<h3>Creative Presentations</h3>
-<p>Unique visual storytelling, innovative layouts and custom-designed slides.</p>
-</div>
+      <div class="card">
+        <div class="card-number">01</div>
+        <h3>Your Topic</h3>
+        <p>
+          Choose any topic, subject, idea or theme.
+          We create presentations according to your requirements.
+        </p>
+      </div>
 
-</div>
-</div>
+      <div class="card">
+        <div class="card-number">02</div>
+        <h3>Your Style</h3>
+        <p>
+          Tell us your preferred visual style, colours,
+          layouts and presentation atmosphere.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">03</div>
+        <h3>Your Requirements</h3>
+        <p>
+          Decide the content, slide count and other
+          requirements according to your project.
+        </p>
+      </div>
+
+    </div>
+  </div>
 </section>
 
+<!-- PRESENTATION PORTFOLIO -->
+<section class="portfolio">
+  <div class="container">
+
+    <h2 class="section-title">Our Presentation Work.</h2>
+
+    <p class="portfolio-intro">
+      Explore a selection of our creative presentation designs.
+      These sample cards will be updated with actual TATVA
+      presentation projects.
+    </p>
+
+    <div class="portfolio-grid">
+
+      <!-- SAMPLE 1 -->
+      <div class="portfolio-card">
+
+        <div class="preview">
+          <div class="preview-content">
+            <span>TATVA SLIDES</span>
+            <h3>Creative Thinking</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-info">
+          <h3>Sample Presentation 01</h3>
+          <p>
+            A placeholder for one of our original
+            presentation projects.
+          </p>
+          <span class="sample-label">SAMPLE SLOT</span>
+        </div>
+
+      </div>
+
+      <!-- SAMPLE 2 -->
+      <div class="portfolio-card">
+
+        <div class="preview">
+          <div class="preview-content">
+            <span>IDEAS INTO REALITY</span>
+            <h3>Innovation</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-info">
+          <h3>Sample Presentation 02</h3>
+          <p>
+            A placeholder for a presentation
+            showcasing our design approach.
+          </p>
+          <span class="sample-label">SAMPLE SLOT</span>
+        </div>
+
+      </div>
+
+      <!-- SAMPLE 3 -->
+      <div class="portfolio-card">
+
+        <div class="preview">
+          <div class="preview-content">
+            <span>DESIGNED BY TATVA</span>
+            <h3>New Perspectives</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-info">
+          <h3>Sample Presentation 03</h3>
+          <p>
+            A placeholder for another creative
+            presentation project.
+          </p>
+          <span class="sample-label">SAMPLE SLOT</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CUSTOM PRESENTATIONS -->
+<section class="custom-section">
+
+  <div class="container">
+
+    <h2>Your Idea. Your Style. Our Creation.</h2>
+
+    <p>
+      We don't restrict our work to predefined categories.
+      Whether you have an academic, scientific, business
+      or completely unique idea, tell us what you imagine.
+      We'll work towards creating a presentation that
+      matches your vision.
+    </p>
+
+    <a href="./contact.html" class="slides-btn">
+      SHARE YOUR IDEA →
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
 <section class="contact-section">
-<div class="container">
-<h2 class="section-title">Make Your Ideas Visible.</h2>
-<p class="section-subtitle">Have a presentation in mind?</p>
-<a href="contact.html" class="btn">CONNECT WITH US</a>
-</div>
+
+  <div class="container">
+
+    <h2>Let's Make Your Ideas Visible.</h2>
+
+    <p>
+      Have a presentation in mind?
+      Let's start creating.
+    </p>
+
+    <a href="./contact.html" class="slides-btn">
+      START A PROJECT →
+    </a>
+
+  </div>
+
 </section>
 
+<!-- FOOTER -->
 <footer>
-<div class="container">© 2026 <span>TATVA</span>. Ideas Into Reality.</div>
+  <div class="container">
+    © 2026 <span>TATVA</span>. Ideas Into Reality.
+  </div>
 </footer>
 
 </body>
