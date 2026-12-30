@@ -5,70 +5,155 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Contact TATVA | Start a Project</title>
-<link rel="stylesheet" href="style.css">
+<title>TATVA | Ideas Into Reality</title>
+<meta name="description" content="TATVA — Creative websites, presentations and study materials.">
+
+<link rel="stylesheet" href="./style.css">
 
 <style>
-.contact-form {
-  max-width:650px;
-  margin:auto;
-  background:#111;
-  padding:35px;
-  border:1px solid rgba(214,173,96,.22);
+:root {
+  --gold: #d6ad60;
+  --black: #080808;
+  --card: #111;
+  --muted: #999;
 }
 
-.contact-form label {
-  display:block;
-  margin:18px 0 7px;
-  color:#d6ad60;
-  font-size:13px;
+body {
+  background: var(--black);
+  color: white;
 }
 
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  width:100%;
-  padding:13px;
-  background:#080808;
-  border:1px solid #333;
-  color:white;
-  font:inherit;
-  box-sizing:border-box;
-  outline:none;
+a {
+  text-decoration: none;
 }
 
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  border-color:#d6ad60;
+.hero {
+  padding: 110px 0;
+  text-align: center;
 }
 
-.contact-form textarea {
-  min-height:120px;
-  resize:vertical;
+.hero h1 {
+  font-size: clamp(42px, 8vw, 85px);
+  letter-spacing: 4px;
+  margin: 20px 0;
 }
 
-.contact-form button {
-  margin-top:25px;
-  width:100%;
-  background:transparent;
-  cursor:pointer;
-  font:inherit;
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 0 auto 30px;
+  line-height: 1.8;
 }
 
-.contact-note {
-  color:#999;
-  font-size:12px;
-  margin-top:15px;
-  line-height:1.6;
+.gold {
+  color: var(--gold);
 }
 
-#formStatus {
-  color:#d6ad60;
-  font-size:13px;
-  margin-top:15px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
+.section {
+  padding: 75px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+.division-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.division-card {
+  background: var(--card);
+  border: 1px solid rgba(214,173,96,.2);
+  padding: 30px;
+  transition: .3s;
+}
+
+.division-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.division-card h3 {
+  color: var(--gold);
+}
+
+.division-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.division-card a,
+.gold-link {
+  color: var(--gold);
+}
+
+.work-card {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  background: var(--card);
+  border: 1px solid rgba(214,173,96,.2);
+  text-align: center;
+}
+
+.work-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.cta {
+  text-align: center;
+  padding: 80px 20px;
+  background: #101010;
+}
+
+.cta p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: #080808;
+}
+
+footer {
+  padding: 25px 0;
+  text-align: center;
+  color: #888;
+  border-top: 1px solid #222;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width: 750px) {
+  .division-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 75px 15px;
+  }
 }
 </style>
 </head>
@@ -78,79 +163,167 @@
 <!-- NAVIGATION -->
 <nav class="navbar">
   <div class="container nav-inner">
-    <a href="index.html" class="brand">TATVA.</a>
+
+    <a href="./index.html" class="brand">TATVA.</a>
 
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="site.html">Site</a>
-      <a href="slides.html">Slides</a>
-      <a href="study.html">Study</a>
-      <a href="contact.html" class="active">Contact</a>
+      <a href="./index.html">Home</a>
+      <a href="./site.html">Site</a>
+      <a href="./slides.html">Slides</a>
+      <a href="./study.html">Study</a>
+      <a href="./contact.html">Contact</a>
     </div>
+
   </div>
 </nav>
 
 <!-- HERO -->
-<header class="page-hero">
+<header class="hero">
   <div class="container">
-    <div class="eyebrow">LET'S CONNECT</div>
-    <h1>START A PROJECT.</h1>
-    <p>Every great creation begins with a conversation. Tell us what you have in mind.</p>
+
+    <div class="eyebrow gold">IDEAS INTO REALITY</div>
+
+    <h1>TATVA<span class="gold">.</span></h1>
+
+    <p>
+      We transform creative ideas into meaningful digital experiences.
+      From websites and presentations to innovative study materials,
+      TATVA brings imagination to life.
+    </p>
+
+    <a href="./contact.html" class="btn">
+      START A PROJECT
+    </a>
+
   </div>
 </header>
 
-<!-- CONTACT FORM -->
+<!-- ABOUT -->
 <section class="section">
   <div class="container">
 
-    <h2 class="section-title">Project Enquiry</h2>
-    <p class="section-subtitle">Share your requirements with TATVA.</p>
+    <h2 class="section-title">BEYOND IMAGINATION.</h2>
 
-    <form class="contact-form" id="enquiryForm">
+    <p class="section-subtitle">
+      Creativity. Innovation. Execution.
+    </p>
 
-      <label for="name">Your Name</label>
-      <input
-        id="name"
-        type="text"
-        placeholder="Enter your name"
-        required
-      >
+    <div class="work-card">
+      <h3 class="gold">What is TATVA?</h3>
 
-      <label for="email">Email Address</label>
-      <input
-        id="email"
-        type="email"
-        placeholder="Enter your email"
-        required
-      >
-
-      <label for="service">Select a Division</label>
-      <select id="service" required>
-        <option value="">Choose a service</option>
-        <option value="TATVA Site">TATVA Site</option>
-        <option value="TATVA Slides">TATVA Slides</option>
-        <option value="TATVA Study">TATVA Study</option>
-      </select>
-
-      <label for="message">Project Requirements</label>
-      <textarea
-        id="message"
-        placeholder="Tell us about your idea..."
-        required
-      ></textarea>
-
-      <button class="btn" type="submit">
-        SEND ENQUIRY
-      </button>
-
-      <p class="contact-note">
-        Your email application will open with your enquiry prepared.
-        Please review it and press Send.
+      <p>
+        TATVA is a creative initiative focused on turning ideas
+        into reality through website development, presentation
+        design and digital educational resources.
       </p>
 
-      <p id="formStatus" role="status" aria-live="polite"></p>
+      <p>
+        Every project begins with an idea.
+        We help give that idea a form.
+      </p>
+    </div>
 
-    </form>
+  </div>
+</section>
+
+<!-- DIVISIONS -->
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-title">OUR DIVISIONS.</h2>
+
+    <p class="section-subtitle">
+      Three divisions. One vision.
+    </p>
+
+    <div class="division-grid">
+
+      <div class="division-card">
+        <h3>TATVA SITE</h3>
+
+        <p>
+          Modern, creative and responsive websites
+          designed to give ideas and businesses
+          a professional digital presence.
+        </p>
+
+        <a href="./site.html">Explore Site →</a>
+      </div>
+
+      <div class="division-card">
+        <h3>TATVA SLIDES</h3>
+
+        <p>
+          Professional and visually engaging
+          presentations for education, creativity
+          and business.
+        </p>
+
+        <a href="./slides.html">Explore Slides →</a>
+      </div>
+
+      <div class="division-card">
+        <h3>TATVA STUDY</h3>
+
+        <p>
+          A digital learning library featuring
+          notes, worksheets and question papers
+          for students.
+        </p>
+
+        <a href="./study.html">Explore Study →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="section">
+  <div class="container">
+
+    <h2 class="section-title">OUR WORK.</h2>
+
+    <p class="section-subtitle">
+      A glimpse into our creative journey.
+    </p>
+
+    <div class="work-card">
+
+      <h3 class="gold">PUNYA PORTFOLIO</h3>
+
+      <p>
+        A personal portfolio website showcasing
+        creativity, projects and digital work.
+      </p>
+
+      <a
+        href="https://punyaverse.github.io/punya-portfolio/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn"
+      >
+        VIEW PROJECT
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="cta">
+  <div class="container">
+
+    <h2>HAVE AN IDEA?</h2>
+
+    <p>
+      Let's turn your vision into something real.
+    </p>
+
+    <a href="./contact.html" class="btn">
+      CONTACT TATVA
+    </a>
+
   </div>
 </section>
 
@@ -160,58 +333,6 @@
     © 2026 <span>TATVA</span>. Ideas Into Reality.
   </div>
 </footer>
-
-<!-- GMAIL ENQUIRY SCRIPT -->
-<script>
-document.getElementById("enquiryForm").addEventListener("submit", function(e) {
-
-  e.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const service = document.getElementById("service").value;
-  const message = document.getElementById("message").value.trim();
-
-  if (!name || !email || !service || !message) {
-    alert("Please complete all fields.");
-    return;
-  }
-
-  const recipient = "tatva.2942@gmail.com";
-
-  const subject = "TATVA Project Enquiry - " + service;
-
-  const body =
-    "Hello TATVA,\n\n" +
-    "I would like to make an enquiry.\n\n" +
-    "Name: " + name + "\n" +
-    "Email: " + email + "\n" +
-    "Service: " + service + "\n\n" +
-    "Project Requirements:\n" + message;
-
-  const gmailURL =
-    "https://mail.google.com/mail/?view=cm&fs=1" +
-    "&to=" + encodeURIComponent(recipient) +
-    "&su=" + encodeURIComponent(subject) +
-    "&body=" + encodeURIComponent(body);
-
-  const newTab = window.open(gmailURL, "_blank");
-
-  const status = document.getElementById("formStatus");
-
-  if (newTab) {
-    status.textContent =
-      "Gmail opened. Please review your enquiry and press Send.";
-  } else {
-    status.innerHTML =
-      'Your browser blocked the new tab. ' +
-      '<a href="' + gmailURL.replace(/&/g, "&amp;") +
-      '" target="_blank" rel="noopener noreferrer" ' +
-      'style="color:#d6ad60;">Click here to open Gmail.</a>';
-  }
-
-});
-</script>
 
 </body>
 </html>
