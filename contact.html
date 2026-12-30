@@ -4,8 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Contact TATVA | Start a Project</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
 .contact-form {
   max-width:650px;
@@ -31,6 +33,7 @@
   border:1px solid #333;
   color:white;
   font:inherit;
+  box-sizing:border-box;
   outline:none;
 }
 
@@ -57,14 +60,20 @@
   color:#999;
   font-size:12px;
   margin-top:15px;
+  line-height:1.6;
 }
+
 </style>
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
 <nav class="navbar">
 <div class="container nav-inner">
+
 <a href="index.html" class="brand">TATVA.</a>
+
 <div class="nav-links">
 <a href="index.html">Home</a>
 <a href="site.html">Site</a>
@@ -72,61 +81,94 @@
 <a href="study.html">Study</a>
 <a href="contact.html" class="active">Contact</a>
 </div>
+
 </div>
 </nav>
 
+<!-- HERO -->
 <header class="page-hero">
 <div class="container">
+
 <div class="eyebrow">LET'S CONNECT</div>
+
 <h1>START A PROJECT.</h1>
+
 <p>Every great creation begins with a conversation. Tell us what you have in mind.</p>
+
 </div>
 </header>
 
+<!-- CONTACT FORM -->
 <section class="section">
 <div class="container">
 
 <h2 class="section-title">Project Enquiry</h2>
-<p class="section-subtitle">Share your requirements with TATVA.</p>
+
+<p class="section-subtitle">
+Share your requirements with TATVA.
+</p>
 
 <form class="contact-form" id="enquiryForm">
 
 <label for="name">Your Name</label>
-<input id="name" type="text" placeholder="Enter your name" required>
+<input
+  id="name"
+  type="text"
+  placeholder="Enter your name"
+  required
+>
 
 <label for="email">Email Address</label>
-<input id="email" type="email" placeholder="Enter your email" required>
+<input
+  id="email"
+  type="email"
+  placeholder="Enter your email"
+  required
+>
 
 <label for="service">Select a Division</label>
+
 <select id="service" required>
 <option value="">Choose a service</option>
-<option>TATVA Site</option>
-<option>TATVA Slides</option>
-<option>TATVA Study</option>
+<option value="TATVA Site">TATVA Site</option>
+<option value="TATVA Slides">TATVA Slides</option>
+<option value="TATVA Study">TATVA Study</option>
 </select>
 
 <label for="message">Project Requirements</label>
-<textarea id="message" placeholder="Tell us about your idea..." required></textarea>
 
-<button class="btn" type="submit">SEND ENQUIRY</button>
+<textarea
+  id="message"
+  placeholder="Tell us about your idea..."
+  required
+></textarea>
+
+<button class="btn" type="submit">
+SEND ENQUIRY
+</button>
 
 <p class="contact-note">
-Your email application will open with your enquiry.
-Please review it before sending.
+Clicking Send Enquiry will open your email application
+with your enquiry prepared. Review it and press Send.
 </p>
 
 </form>
+
 </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
 <div class="container">
 © 2026 <span>TATVA</span>. Ideas Into Reality.
 </div>
 </footer>
 
+<!-- ENQUIRY SCRIPT -->
 <script>
+
 document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+
   e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
@@ -134,17 +176,34 @@ document.getElementById("enquiryForm").addEventListener("submit", function(e) {
   const service = document.getElementById("service").value;
   const message = document.getElementById("message").value.trim();
 
-  const subject = encodeURIComponent("TATVA Project Enquiry - " + service);
+  if (!name || !email || !service || !message) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  const recipient = "tatva.2942@gmail.com";
+
+  const subject = encodeURIComponent(
+    "TATVA Project Enquiry - " + service
+  );
+
   const body = encodeURIComponent(
-    "Name: " + name +
-    "\nEmail: " + email +
-    "\nService: " + service +
-    "\nRequirements: " + message
+    "Hello TATVA,\n\n" +
+    "I would like to make an enquiry.\n\n" +
+    "Name: " + name + "\n" +
+    "Email: " + email + "\n" +
+    "Service: " + service + "\n\n" +
+    "Project Requirements:\n" + message + "\n\n" +
+    "Thank you."
   );
 
   window.location.href =
-    "mailto:YOUR-EMAIL@example.com?subject=" + subject + "&body=" + body;
+    "mailto:" + recipient +
+    "?subject=" + subject +
+    "&body=" + body;
+
 });
+
 </script>
 
 </body>
