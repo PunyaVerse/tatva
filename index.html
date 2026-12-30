@@ -286,29 +286,6 @@ section {
   margin-bottom: 8px;
 }
 
-.study-offer {
-  max-width: 570px;
-  margin: 35px auto;
-  padding: 25px;
-  background: #17140e;
-  border: 1px solid rgba(212,175,104,.5);
-}
-
-.study-offer h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 38px;
-  color: var(--gold);
-}
-
-.study-offer strong {
-  display: inline-block;
-  margin: 10px 0;
-  padding: 7px 20px;
-  border: 1px dashed var(--gold);
-  color: var(--gold);
-  letter-spacing: 4px;
-}
-
 /* FULL-SCREEN STUDY VIEW */
 
 #study-view {
@@ -521,6 +498,7 @@ footer span {
 <body>
 
 <!-- NAVIGATION -->
+
 <nav>
   <a class="logo" href="#home" id="homeLogo">TATVA.</a>
 
@@ -535,9 +513,11 @@ footer span {
 </nav>
 
 <!-- MAIN HOMEPAGE -->
+
 <main id="home-view">
 
   <!-- HERO -->
+
   <header class="hero" id="home">
     <div class="tag">CREATIVITY • TECHNOLOGY • INNOVATION</div>
 
@@ -554,6 +534,7 @@ footer span {
   </header>
 
   <!-- ABOUT -->
+
   <section id="about">
     <h2 class="heading">The Essence of TATVA</h2>
 
@@ -570,6 +551,7 @@ footer span {
   </section>
 
   <!-- SERVICES -->
+
   <section id="services">
     <h2 class="heading">Our Divisions</h2>
 
@@ -613,6 +595,7 @@ footer span {
   </section>
 
   <!-- STUDY HOMEPAGE PREVIEW -->
+
   <section class="study-preview" id="study-preview">
     <div class="study-preview-inner">
 
@@ -650,16 +633,6 @@ footer span {
 
       </div>
 
-      <div class="study-offer">
-        <div class="study-label">CLASSMATES SPECIAL OFFER</div>
-        <h3>40% OFF</h3>
-        <p>On the first two eligible purchases per verified classmate.</p>
-        <strong>SHINE</strong>
-        <p style="font-size:12px;margin:8px 0 0;">
-          Offer subject to verification and applicable terms.
-        </p>
-      </div>
-
       <button class="btn" type="button" data-open-study>
         ENTER TATVA STUDY →
       </button>
@@ -668,6 +641,7 @@ footer span {
   </section>
 
   <!-- OUR WORK -->
+
   <section class="work" id="work">
     <h2 class="heading">Ideas into Reality.</h2>
 
@@ -696,6 +670,7 @@ footer span {
   </section>
 
   <!-- CONTACT -->
+
   <section class="contact" id="contact">
 
     <h2 class="heading">Let's Create Something.</h2>
@@ -718,6 +693,7 @@ footer span {
 </main>
 
 <!-- FULL-SCREEN STUDY VIEW -->
+
 <main id="study-view" hidden>
 
   <div class="study-container">
@@ -776,7 +752,6 @@ footer span {
 
     <div class="empty-library">
       <h3>Your Learning Library</h3>
-
       <p>
         Our learning materials catalogue is being prepared.
         New notes, worksheets and question papers will appear here
@@ -808,6 +783,7 @@ footer span {
 </main>
 
 <!-- FOOTER -->
+
 <footer>
   © 2026 <span>TATVA</span>. All rights reserved.
   <br>
@@ -822,30 +798,30 @@ const studyNav = document.getElementById("studyNav");
 function openStudy() {
   homeView.hidden = true;
   studyView.hidden = false;
-  document.body.classList.add("study-mode");
 
+  document.body.classList.add("study-mode");
   studyNav.classList.add("active");
 
   history.pushState({ page: "study" }, "", "#study-view");
 
   window.scrollTo({
     top: 0,
-    behavior: "instant"
+    behavior: "auto"
   });
 }
 
 function openHome() {
   studyView.hidden = true;
   homeView.hidden = false;
-  document.body.classList.remove("study-mode");
 
+  document.body.classList.remove("study-mode");
   studyNav.classList.remove("active");
 
   history.pushState({ page: "home" }, "", "#home");
 
   window.scrollTo({
     top: 0,
-    behavior: "instant"
+    behavior: "auto"
   });
 }
 
@@ -874,7 +850,9 @@ document.querySelectorAll("[data-home-link]").forEach(link => {
 
     setTimeout(() => {
       const target = document.querySelector(this.getAttribute("href"));
-      if (target) target.scrollIntoView({ behavior: "smooth" });
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
     }, 50);
   });
 });
@@ -883,12 +861,15 @@ window.addEventListener("popstate", function() {
   if (window.location.hash === "#study-view") {
     homeView.hidden = true;
     studyView.hidden = false;
+
     document.body.classList.add("study-mode");
     studyNav.classList.add("active");
+
     window.scrollTo(0, 0);
   } else {
     studyView.hidden = true;
     homeView.hidden = false;
+
     document.body.classList.remove("study-mode");
     studyNav.classList.remove("active");
   }
@@ -897,6 +878,7 @@ window.addEventListener("popstate", function() {
 if (window.location.hash === "#study-view") {
   homeView.hidden = true;
   studyView.hidden = false;
+
   document.body.classList.add("study-mode");
   studyNav.classList.add("active");
 }
