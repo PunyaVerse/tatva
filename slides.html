@@ -4,9 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>TATVA Slides | Custom Presentation Design</title>
-
 <link rel="stylesheet" href="./style.css">
 
 <style>
@@ -76,7 +74,7 @@ body {
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
 }
 
@@ -93,7 +91,7 @@ body {
 }
 
 .preview {
-  height: 190px;
+  min-height: 190px;
   background: linear-gradient(135deg, #292014, #111, #242424);
   display: flex;
   justify-content: center;
@@ -137,14 +135,20 @@ body {
   line-height: 1.7;
 }
 
-.sample-label {
+.view-btn {
   display: inline-block;
+  margin-top: 20px;
+  padding: 11px 20px;
+  border: 1px solid var(--gold);
   color: var(--gold);
-  border: 1px solid rgba(212,175,104,.4);
-  padding: 4px 9px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  margin-top: 15px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.view-btn:hover {
+  background: var(--gold);
+  color: #000;
 }
 
 .custom-section {
@@ -205,7 +209,6 @@ body {
 <!-- NAVIGATION -->
 <nav class="navbar">
   <div class="container nav-inner">
-
     <a href="./index.html" class="brand">TATVA.</a>
 
     <div class="nav-links">
@@ -215,17 +218,13 @@ body {
       <a href="./study.html">Study</a>
       <a href="./contact.html">Contact</a>
     </div>
-
   </div>
 </nav>
 
 <!-- HERO -->
 <header class="slides-hero">
   <div class="container">
-
-    <div class="eyebrow">
-      02 / PRESENTATION DESIGN
-    </div>
+    <div class="eyebrow">02 / PRESENTATION DESIGN</div>
 
     <h1>TATVA SLIDES.</h1>
 
@@ -238,7 +237,6 @@ body {
     <a href="./contact.html" class="slides-btn">
       START A PRESENTATION PROJECT →
     </a>
-
   </div>
 </header>
 
@@ -292,84 +290,77 @@ body {
     <h2 class="section-title">Our Presentation Work.</h2>
 
     <p class="portfolio-intro">
-      Explore a selection of our creative presentation designs.
-      These sample cards will be updated with actual TATVA
-      presentation projects.
+      Explore two examples of our presentation work.
+      Open each presentation to view it online.
     </p>
 
     <div class="portfolio-grid">
 
-      <!-- SAMPLE 1 -->
+      <!-- PRESENTATION 1 -->
       <div class="portfolio-card">
 
         <div class="preview">
           <div class="preview-content">
-            <span>TATVA SLIDES</span>
-            <h3>Creative Thinking</h3>
+            <span>HEALTH & SCIENCE</span>
+            <h3>The Silent Threat</h3>
           </div>
         </div>
 
         <div class="portfolio-info">
-          <h3>Sample Presentation 01</h3>
+          <h3>The Silent Threat</h3>
+
           <p>
-            A placeholder for one of our original
-            presentation projects.
+            Understanding Non-Communicable Diseases (NCDs)
+            and exploring their impact and prevention.
           </p>
-          <span class="sample-label">SAMPLE SLOT</span>
+
+          <a
+            href="./samples/Understanding_and_Preventing_NCDs.pdf"
+            target="_blank"
+            rel="noopener"
+            class="view-btn">
+            VIEW PRESENTATION →
+          </a>
         </div>
 
       </div>
 
-      <!-- SAMPLE 2 -->
+      <!-- PRESENTATION 2 -->
       <div class="portfolio-card">
 
         <div class="preview">
           <div class="preview-content">
-            <span>IDEAS INTO REALITY</span>
-            <h3>Innovation</h3>
+            <span>EDUCATION</span>
+            <h3>Mastering KVS SAMAGAM</h3>
           </div>
         </div>
 
         <div class="portfolio-info">
-          <h3>Sample Presentation 02</h3>
+          <h3>Mastering KVS SAMAGAM</h3>
+
           <p>
-            A placeholder for a presentation
-            showcasing our design approach.
+            An educational presentation designed to
+            communicate information in a clear and
+            engaging format.
           </p>
-          <span class="sample-label">SAMPLE SLOT</span>
-        </div>
 
-      </div>
-
-      <!-- SAMPLE 3 -->
-      <div class="portfolio-card">
-
-        <div class="preview">
-          <div class="preview-content">
-            <span>DESIGNED BY TATVA</span>
-            <h3>New Perspectives</h3>
-          </div>
-        </div>
-
-        <div class="portfolio-info">
-          <h3>Sample Presentation 03</h3>
-          <p>
-            A placeholder for another creative
-            presentation project.
-          </p>
-          <span class="sample-label">SAMPLE SLOT</span>
+          <a
+            href="./samples/Mastering_KVS_SAMAGAM.pdf"
+            target="_blank"
+            rel="noopener"
+            class="view-btn">
+            VIEW PRESENTATION →
+          </a>
         </div>
 
       </div>
 
     </div>
-
   </div>
 </section>
 
 <!-- CUSTOM PRESENTATIONS -->
 <section class="custom-section">
-
   <div class="container">
 
     <h2>Your Idea. Your Style. Our Creation.</h2>
@@ -387,12 +378,10 @@ body {
     </a>
 
   </div>
-
 </section>
 
 <!-- CONTACT -->
 <section class="contact-section">
-
   <div class="container">
 
     <h2>Let's Make Your Ideas Visible.</h2>
@@ -407,7 +396,6 @@ body {
     </a>
 
   </div>
-
 </section>
 
 <!-- FOOTER -->
