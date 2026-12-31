@@ -14,7 +14,7 @@
     margin: auto;
 }
 
-.study-intro p {
+.study-intro p, .material-card p {
     color: #aaa;
     line-height: 1.8;
 }
@@ -58,18 +58,18 @@
     margin-bottom: 15px;
 }
 
-.material-card h3 {
-    margin-bottom: 10px;
-}
-
-.material-card p {
-    color: #aaa;
-    line-height: 1.7;
-}
+.material-card h3 { margin-bottom: 10px; }
 
 .material-info {
     color: #d4af37;
     font-size: 13px;
+    margin: 15px 0;
+}
+
+.material-price {
+    color: #d4af37;
+    font-size: 23px;
+    font-weight: bold;
     margin: 15px 0;
 }
 
@@ -82,6 +82,8 @@
     border-radius: 5px;
     font-size: 13px;
     letter-spacing: 1px;
+    cursor: pointer;
+    background: transparent;
 }
 
 .material-button:hover {
@@ -89,19 +91,25 @@
     color: #000;
 }
 
-.study-login {
-    text-align: center;
-    padding: 45px 20px;
-    border: 1px solid rgba(212,175,55,.3);
-    border-radius: 10px;
-    margin-top: 50px;
-}
-
 .empty-message {
     display: none;
     color: #aaa;
     text-align: center;
     padding: 30px;
+}
+
+.order-info {
+    text-align: center;
+    padding: 35px 20px;
+    border: 1px solid rgba(212,175,55,.3);
+    border-radius: 10px;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    .study-controls {
+        flex-direction: column;
+    }
 }
 </style>
 </head>
@@ -111,7 +119,6 @@
 <nav class="navbar">
 <div class="container nav-inner">
 <a href="index.html" class="brand">TATVA.</a>
-
 <div class="nav-links">
 <a href="index.html">Home</a>
 <a href="site.html">Site</a>
@@ -127,11 +134,11 @@
 <div class="eyebrow">03 / EDUCATION & LEARNING</div>
 <h1>TATVA STUDY</h1>
 <p>
-A thoughtfully organised digital library of notes,
-worksheets and question papers to support better learning.
+Quality notes, worksheets and question papers
+to make learning more organised and effective.
 </p>
 <br>
-<a href="#library" class="btn">EXPLORE LIBRARY</a>
+<a href="#library" class="btn">EXPLORE MATERIALS</a>
 </div>
 </header>
 
@@ -141,18 +148,14 @@ worksheets and question papers to support better learning.
 <div class="study-intro">
 <h2 class="section-title">The Learning Library</h2>
 <p>
-Explore academic resources organised by class,
-subject and material type.
+Explore resources organised by class, subject
+and material type. Contact us to order.
 </p>
 </div>
 
 <div class="study-controls">
-
-<input
-type="search"
-id="searchInput"
-placeholder="Search study materials..."
->
+<input type="search" id="searchInput"
+placeholder="Search study materials...">
 
 <select id="classFilter">
 <option value="">All Classes</option>
@@ -180,29 +183,21 @@ placeholder="Search study materials..."
 <option value="Worksheet">Worksheets</option>
 <option value="Question Paper">Question Papers</option>
 </select>
-
 </div>
 
-<div class="grid" id="materialGrid">
-
-<!-- Materials will be added here after the backend is connected. -->
-
-</div>
+<div class="grid" id="materialGrid"></div>
 
 <div class="empty-message" id="emptyMessage">
-No materials are available yet. Please check again later.
+No matching materials found.
 </div>
 
-<div class="study-login">
-<div class="eyebrow">STUDENT ACCESS</div>
-<h2>Access Your Learning Library</h2>
+<div class="order-info">
+<div class="eyebrow">HOW TO ORDER</div>
+<h2>Get Your Study Materials</h2>
 <p>
-Student accounts and paid material access
-will be available after the secure library system is connected.
+Choose a material, click Order Now and contact TATVA.
+We will confirm availability and payment details.
 </p>
-<a href="contact.html" class="material-button">
-ENQUIRE ABOUT TATVA STUDY
-</a>
 </div>
 
 </div>
@@ -223,6 +218,138 @@ Your learning journey deserves better resources.
 © 2026 <span>TATVA</span>. Ideas Into Reality.
 </div>
 </footer>
+
+<script>
+const WHATSAPP_NUMBER = "919437531279";
+
+// Sample materials for initial testing.
+// Replace these with actual available materials.
+
+const materials = [
+{
+title: "Force & Pressure — Complete Notes",
+className: "8",
+subject: "Science",
+type: "Notes",
+description: "Organised chapter notes for Class 8 Science.",
+price: 39,
+pages: 18
+},
+{
+title: "Algebraic Expressions Practice Set",
+className: "8",
+subject: "Mathematics",
+type: "Worksheet",
+description: "Practice questions on algebraic expressions.",
+price: 29,
+pages: 8
+},
+{
+title: "Science — Term Assessment",
+className: "9",
+subject: "Science",
+type: "Question Paper",
+description: "A practice assessment for Class 9 Science.",
+price: 49,
+pages: 6
+},
+{
+title: "Motion & Laws of Motion",
+className: "9",
+subject: "Physics",
+type: "Notes",
+description: "Organised notes for revision and learning.",
+price: 45,
+pages: 22
+}
+];
+
+const grid = document.getElementById("materialGrid");
+const searchInput = document.getElementById("searchInput");
+const classFilter = document.getElementById("classFilter");
+const subjectFilter = document.getElementById("subjectFilter");
+const typeFilter = document.getElementById("typeFilter");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function renderMaterials() {
+    const search = searchInput.value.toLowerCase();
+    const selectedClass = classFilter.value;
+    const selectedSubject = subjectFilter.value;
+    const selectedType = typeFilter.value;
+
+    const filtered = materials.filter(item => {
+        const text = (
+            item.title + " " +
+            item.description + " " +
+            item.subject
+        ).toLowerCase();
+
+        return text.includes(search) &&
+            (!selectedClass || item.className === selectedClass) &&
+            (!selectedSubject || item.subject === selectedSubject) &&
+            (!selectedType || item.type === selectedType);
+    });
+
+    grid.innerHTML = "";
+
+    emptyMessage.style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "material-card";
+
+        const tag = document.createElement("span");
+        tag.className = "material-tag";
+        tag.textContent = item.type.toUpperCase();
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        const info = document.createElement("div");
+        info.className = "material-info";
+        info.textContent =
+            `CLASS ${item.className} • ${item.subject} • ${item.pages} PAGES`;
+
+        const price = document.createElement("div");
+        price.className = "material-price";
+        price.textContent = `₹${item.price}`;
+
+        const button = document.createElement("a");
+        button.className = "material-button";
+        button.textContent = "ORDER NOW";
+        button.href = createWhatsAppLink(item);
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
+
+        card.append(tag, heading, description, info, price, button);
+        grid.appendChild(card);
+    });
+}
+
+function createWhatsAppLink(item) {
+    const message =
+        `Hello TATVA! I would like to order:\n\n` +
+        `Material: ${item.title}\n` +
+        `Class: ${item.className}\n` +
+        `Subject: ${item.subject}\n` +
+        `Type: ${item.type}\n` +
+        `Price: ₹${item.price}\n\n` +
+        `Please share the ordering details.`;
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+searchInput.addEventListener("input", renderMaterials);
+classFilter.addEventListener("change", renderMaterials);
+subjectFilter.addEventListener("change", renderMaterials);
+typeFilter.addEventListener("change", renderMaterials);
+
+renderMaterials();
+</script>
 
 </body>
 </html>
